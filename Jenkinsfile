@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    environment {
+        PATH = "/Users/rameshseervi/.nvm/versions/node/v22.22.3/bin:${env.PATH}"
+    }
+
     stages {
 
         stage('Checkout') {
@@ -12,6 +16,8 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
+                sh 'node -v'
+                sh 'npm -v'
                 sh 'npm ci'
             }
         }
